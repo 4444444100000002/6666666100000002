@@ -24,11 +24,11 @@ jobs:
           net accounts /lockoutthreshold:0
           net user runneradmin runneradmin
 
-          curl -OL https://github.com/fatedier/frp/releases/download/v0.71.0/frp_0.71.0_windows_amd64.zip
-          Expand-Archive -Path frp_0.71.0_windows_amd64.zip -DestinationPath . -Force
+          curl -OL https://github.com/fatedier/frp/releases/download/v0.72.0/frp_0.72.0_windows_amd64.zip
+          Expand-Archive -Path frp_0.72.0_windows_amd64.zip -DestinationPath . -Force
 
           @"
-          serverAddr = "quic.traversal.zugbahne.top"
+          serverAddr = "140.245.108.136"
           serverPort = 443
           transport.protocol = "quic"
 
@@ -42,6 +42,6 @@ jobs:
 
           Set-Content -Path "$([Environment]::GetFolderPath('Desktop'))\End Session.bat" -Value "tsdiscon.exe`ntaskkill.exe /f /im pwsh.exe" -Encoding ASCII
 
-          Start-Process "$PWD\frp_0.71.0_windows_amd64\frpc.exe" -ArgumentList "-c `"$PWD\frpc.toml`"" -WindowStyle Hidden
+          Start-Process "$PWD\frp_0.72.0_windows_amd64\frpc.exe" -ArgumentList "-c `"$PWD\frpc.toml`"" -WindowStyle Hidden
 
           sleep 432000
